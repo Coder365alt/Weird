@@ -1,0 +1,86 @@
+/* weird.css - Glitch Popups & Gravity Physics */
+
+/* 1. Windows 95 Fake Error Popup Styling */
+.win95-popup {
+  position: fixed;
+  width: 280px;
+  background: #c0c0c0;
+  border: 3px outset #ffffff;
+  box-shadow: 6px 6px 0px #000000;
+  color: #000000;
+  font-family: "MS Sans Serif", Arial, sans-serif;
+  text-align: left;
+  z-index: 10000;
+  animation: glitchShake 0.3s infinite alternate;
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.win95-close {
+  background: #c0c0c0;
+  color: #000;
+  border: 2px outset #fff;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.win95-body {
+  padding: 15px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes glitchShake {
+  0% { transform: translate(0px, 0px) skewX(0deg); }
+  50% { transform: translate(-2px, 1px) skewX(-2deg); }
+  100% { transform: translate(2px, -1px) skewX(2deg); }
+}
+
+/* 2. CSS Gravity Physics (Triggered via checkbox hack—no JS needed!) */
+#gravity-toggle {
+  display: none;
+}
+
+.gravity-btn {
+  display: inline-block;
+  background: #ff00ff;
+  color: #ffff00;
+  border: 4px outset #ffffff;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  user-select: none;
+}
+
+/* When the hidden checkbox is checked, everything with .fallable drops */
+#gravity-toggle:checked ~ .container .fallable,
+#gravity-toggle:checked ~ h1 {
+  animation: gravityDrop 1.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes gravityDrop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  70% {
+    transform: translateY(75vh) rotate(25deg);
+  }
+  85% {
+    transform: translateY(68vh) rotate(18deg); /* Small bounce */
+  }
+  100% {
+    transform: translateY(75vh) rotate(22deg);
+  }
+}
